@@ -51,18 +51,17 @@ SERVICES = [
             "• Koproq malumotlar uchun adminga murojaat qilishingiz mumkin"
         ),
     },
-    # {
-    #     "id": "chatgpt_plus",
-    #     "name": "🧠 ChatGPT Plus",
-    #     "price": "$9",
-    #     "description": (
-    #         "💬 OpenAI premium access\n\n"
-    #         "• GPT-5 access\n"
-    #         "• Faster responses\n"
-    #         "• Priority during peak times\n"
-    #         "• Advanced data analysis"
-    #     ),
-    # },
+    {
+        "id": "telegram_premium",
+        "name": "⚡Telegram premium",
+        "price": "40.000 uzs",
+        "description": (
+            "⭐ Telegram Premium\n\n"
+            "• 🚀 Tezroq yuklash • 📁 4 GB fayl • 🎨 Premium emoji va stikerlar • 🛡️ Reklamasiz Telegram\n"
+            "• 🌟Ko'proq stories qo'yish imoniyati\n"
+            "• Premium imkoniyatlardan to‘liq foydalaning — qulay, tez va reklamasiz Telegram! 🔥"
+        ),
+    },
     {
         "id": "canva_pro",
         "name": "🎨 Canva Pro",
