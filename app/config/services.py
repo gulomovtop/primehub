@@ -63,6 +63,18 @@ SERVICES = [
         ),
     },
     {
+        "id": "telegram_stars",
+        "name": "🌟Telegram stars",
+        "price": "200 so'm / 1 dona",
+        "description": (
+            "Telegramda gift va to'lovlar uchun🪄\n\n"
+            "• 🛑Eng kamida 50 ta xarid qila olasiz\n"
+            "• 50⭐ - 10.000 uzs\n"
+            "• 100⭐ - 20.000 uzs va shunday ko'rinishda ketadi...\n"
+            "• Shuningdek postga ham stars bosib beriladi☄"
+        ),
+    },
+        {
         "id": "canva_pro",
         "name": "🎨 Canva Pro",
         "price": "39.000 uzs",
