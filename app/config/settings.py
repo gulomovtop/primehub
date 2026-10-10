@@ -17,12 +17,17 @@ def _require_env(name: str) -> str:
 
 BOT_TOKEN: str = _require_env("BOT_TOKEN")
 
-try:
-    ADMIN_LOG_CHANNEL_ID: int = int(_require_env("ADMIN_LOG_CHANNEL_ID"))
-except ValueError as exc:
-    raise RuntimeError("ADMIN_LOG_CHANNEL_ID must be an integer") from exc
+_db_url = _require_env("DATABASE_URL")
+for _prefix in ("postgres://", "postgresql://"):
+    if _db_url.startswith(_prefix):
+        _db_url = "postgresql+asyncpg://" + _db_url[len(_prefix):]
+        break
+DATABASE_URL: str = _db_url
 
-DATA_DIR: str = os.getenv("DATA_DIR", "/data")
+try:
+    ADMIN_IDS: set[int] = {int(x) for x in os.getenv("ADMIN_IDS", "").split(",") if x.strip()}
+except ValueError as exc:
+    raise RuntimeError("ADMIN_IDS must be comma-separated integers") from exc
 
 # Static constants — placeholders, documented in README.md.
 BOT_NAME = "PrimeHub"

@@ -137,14 +137,14 @@ Edit `.env`:
 
 ```
 BOT_TOKEN=123456789:AAExxxxxxxxxxxxxxxxxxxxxxx
-ADMIN_LOG_CHANNEL_ID=-1001234567890
-DATA_DIR=/data
+DATABASE_URL=postgresql://user:password@localhost:5432/primehub
+ADMIN_IDS=123456789,987654321
 ```
 
-`DATA_DIR` is where the bot keeps `users.json`, the file that remembers who has already verified
-their phone number. The default, `/data`, matches the Railway Volume mount path in Step 7. For
-**local** runs without Docker, `/data` usually isn't writable without sudo — override it to a
-project-local folder instead, e.g. `DATA_DIR=./data`.
+`DATABASE_URL` points at PostgreSQL (on Railway, add a Postgres service and reference its
+`DATABASE_URL`). Tables are created automatically on startup via Alembic. `ADMIN_IDS` lists the
+Telegram IDs allowed to use `/admin`. The old `ADMIN_LOG_CHANNEL_ID`, `DATA_DIR` and phone
+verification no longer exist; any Railway Volume at `/data` is not needed.
 
 Never commit `.env` to git — it's already covered by `.dockerignore` for the Docker image, but if
 you put this in a git repo, add `.env` to `.gitignore` too. The same goes for whatever folder you

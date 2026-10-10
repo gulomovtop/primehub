@@ -7,12 +7,7 @@ Callback data scheme:
     check_sub              -> re-check mandatory channel membership
 """
 
-from aiogram.types import (
-    InlineKeyboardButton,
-    InlineKeyboardMarkup,
-    KeyboardButton,
-    ReplyKeyboardMarkup,
-)
+from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
 from app.config.services import SERVICES
 from app.config.settings import PROOFS_CHANNEL, SHOP_ADMIN_USERNAME, SUPPORT_USERNAME
@@ -21,19 +16,9 @@ from app.texts import (
     BUY_BUTTON,
     JOINED_BUTTON,
     PROOFS_BUTTON,
-    REQUEST_CONTACT_BUTTON,
     SUBSCRIPTIONS_BUTTON,
     SUPPORT_BUTTON,
 )
-
-
-def contact_request_keyboard() -> ReplyKeyboardMarkup:
-    """Reply keyboard with a single request-contact button."""
-    return ReplyKeyboardMarkup(
-        keyboard=[[KeyboardButton(text=REQUEST_CONTACT_BUTTON, request_contact=True)]],
-        resize_keyboard=True,
-        one_time_keyboard=True,
-    )
 
 
 def channel_verification_keyboard(channels: list[dict]) -> InlineKeyboardMarkup:
